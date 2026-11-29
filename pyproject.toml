@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=64", "wheel", "torch==2.6.*", "numpy<2"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pconv2"
+version = "0.1.0"
+description = "Inference for Learning Content-Weighted Pseudocylindrical Representation for 360-degree Image Compression"
+requires-python = ">=3.10,<3.13"
+dependencies = [
+    "torch==2.6.*",
+    "numpy<2",
+    "opencv-python-headless",
+    "compressai",
+    "scipy",
+]
+
+[tool.setuptools]
+packages = ["PCONV2_operator"]
+
+[[tool.uv.index]]
+name = "pytorch-cu124"
+url = "https://download.pytorch.org/whl/cu124"
+explicit = true
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cu124", marker = "sys_platform == 'linux'" }]
